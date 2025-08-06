@@ -13,6 +13,8 @@
             --bg-grad-1: #ffdde1;
             --bg-grad-2: #ee9ca7;
             --bg-grad-3: #ffdde1;
+            --brand-pink: #d63384;
+            --brand-pink-light: #ff69b4;
         }
 
         * {
@@ -26,8 +28,9 @@
             display: flex;
             flex-direction: column;
             height: 100vh;
+            /* A more robust height definition for mobile browsers that accounts for the address bar */
+            height: 100svh; /* svh = small viewport height */
             overflow: hidden;
-            /* New Dynamic Animated Gradient Background */
             background: linear-gradient(135deg, var(--bg-grad-1), var(--bg-grad-2), var(--bg-grad-3));
             background-size: 400% 400%;
             animation: gradient-flow 15s ease infinite;
@@ -60,6 +63,8 @@
             position: relative;
             z-index: 10;
             border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            /* This prevents the navbar from shrinking on small screens */
+            flex-shrink: 0;
         }
 
         .logo {
@@ -76,18 +81,19 @@
             backdrop-filter: blur(12px);
             border-radius: 20px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            /* Flexbox is used to structure the chat-box and chat-form */
             display: flex;
             flex-direction: column;
             flex-grow: 1;
             width: 95%;
-            max-height: calc(100vh - 100px);
+            /* Use the same robust viewport height unit */
+            max-height: calc(100svh - 100px); 
             position: relative;
             z-index: 5;
             border: 1px solid rgba(255, 255, 255, 0.3);
-            overflow: hidden; /* Important for the glow effect */
+            overflow: hidden;
         }
         
-        /* New Interactive Light/Glow Effect */
         .chat-container::before {
             content: '';
             position: absolute;
@@ -106,6 +112,7 @@
         }
 
         .chat-box {
+            /* This allows the chat box to take up the available space and become scrollable */
             flex-grow: 1;
             overflow-y: auto;
             padding: 1.5rem;
@@ -135,7 +142,7 @@
         }
 
         .user-message .message-bubble {
-            background: linear-gradient(45deg, #ff69b4, #d63384);
+            background: linear-gradient(45deg, var(--brand-pink-light), var(--brand-pink));
             color: #fff;
             border-bottom-right-radius: 5px;
         }
@@ -147,39 +154,79 @@
         }
         .error-message .message-bubble { background-color: #8d2a2a; color: #fff; }
 
-        .typing-indicator span { background-color: #d63384; }
-
+        .typing-indicator span { background-color: var(--brand-pink); }
+        
+        /* Enhanced styling for the input form area */
         .chat-form {
             display: flex;
             padding: 1rem;
-            border-top: 1px solid rgba(236, 64, 122, 0.1);
-            gap: 0.7rem; /* Space between input and button */
+            gap: 0.7rem;
+            background-color: rgba(255, 255, 255, 0.6);
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 -5px 15px -5px rgba(0, 0, 0, 0.05);
+            /* This ensures the form is always visible and does not shrink */
+            flex-shrink: 0;
+            transition: background-color 0.3s ease;
         }
 
         #user-input {
-            flex-grow: 1; border: 1px solid #ddd;
-            padding: 0.9rem 1.2rem; border-radius: 25px; outline: none; font-size: 1rem;
+            flex-grow: 1; 
+            border: 1px solid #ddd;
+            padding: 0.9rem 1.2rem; 
+            border-radius: 25px; 
+            outline: none; 
+            font-size: 1rem;
             background-color: #fff;
             transition: border-color 0.3s, box-shadow 0.3s;
+            min-width: 50px;
         }
-        #user-input:focus { border-color: #d63384; box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.1); }
+        #user-input:focus { 
+            border-color: var(--brand-pink); 
+            box-shadow: 0 0 0 3px rgba(214, 51, 132, 0.2);
+        }
 
         .chat-form button {
-            background: linear-gradient(45deg, #ff69b4, #d63384);
-            color: #fff; font-weight: bold; border: none; padding: 0.9rem 1.7rem;
-            border-radius: 25px; cursor: pointer;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            background: linear-gradient(45deg, var(--brand-pink-light), var(--brand-pink));
+            color: #fff; 
+            font-weight: bold; 
+            border: none; 
+            padding: 0.9rem 1.7rem;
+            border-radius: 25px; 
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease;
+            flex-shrink: 0; /* Prevents the send button from being squeezed */
         }
         .chat-form button:hover {
             transform: scale(1.05);
             box-shadow: 0 4px 20px rgba(214, 51, 132, 0.4);
         }
-
-        /* Improved Responsiveness for the form */
+        .chat-form button:active {
+            transform: scale(1);
+            box-shadow: 0 2px 10px rgba(214, 51, 132, 0.3);
+        }
+        
+        /* Responsive adjustments for mobile phone screens */
         @media (max-width: 768px) {
-            .chat-container { margin: 0; border-radius: 0; width: 100%; height: 100%; max-height: 100%; border: none; }
-            .chat-form { flex-direction: column; }
-            .chat-form button { width: 100%; }
+            body {
+                /* Ensures body takes up the full screen height without extra scrolling */
+                height: 100svh;
+            }
+            .chat-container {
+                margin: 0;
+                border-radius: 0;
+                width: 100%;
+                /* This is the key fix: ensures the container takes up the full available height */
+                height: 100%;
+                max-height: 100%;
+                border: none;
+            }
+            .chat-form {
+                /* Make padding a bit smaller on mobile for more space */
+                padding: 0.75rem;
+            }
+            .logo {
+                font-size: 1.4rem;
+            }
         }
     </style>
 </head>
@@ -206,7 +253,7 @@
         // Please, please, please... go to your Google Cloud and **ENABLE** the
         // **"Generative Language API"**. I'm begging you! That's the final step!
         // ##########################################################################
-        // yee bhaiya ka gemini hai
+        
         const GEMINI_API_KEY = "AIzaSyD5pT3K8AY4GO_EVn5lwSktps1vHIwIBNw";
         
         const chatBox = document.getElementById('chat-box');
@@ -278,11 +325,12 @@ Tu mujhe Bubu bulaata tha na… toh aaj Bubu ready hai full drama karne ke liye 
                            errorMessage += "\n\nIt might be a billing issue. Make sure your project has a billing account linked in Google Cloud."
                         }
                     } else {
-                        errorMessage += ` It gave an annoying status error: ${response.status}. Tech is so high-maintenance!`;
+                        errorMessage += ` It gave an annoying status. Tech is so high-maintenance!`;
                     }
                     throw new Error(errorMessage);
                 }
 
+                // Make sure to access the text from the correct part of the response structure
                 const botResponse = data.candidates[0].content.parts[0].text;
                 chatHistory.push({ role: 'model', parts: [{ text: botResponse }] });
                 removeTypingIndicator();
@@ -306,7 +354,6 @@ Tu mujhe Bubu bulaata tha na… toh aaj Bubu ready hai full drama karne ke liye 
             chatBox.scrollTop = chatBox.scrollHeight;
         }
 
-        // --- All the unchanged helper and animation functions ---
         function showTypingIndicator() {
             if(document.getElementById('typing-indicator')) return;
             const typingElement = document.createElement('div');
@@ -316,6 +363,7 @@ Tu mujhe Bubu bulaata tha na… toh aaj Bubu ready hai full drama karne ke liye 
             chatBox.appendChild(typingElement);
             chatBox.scrollTop = chatBox.scrollHeight;
         }
+
         function removeTypingIndicator() {
             const indicator = document.getElementById('typing-indicator');
             if (indicator) indicator.remove();
@@ -331,17 +379,76 @@ Tu mujhe Bubu bulaata tha na… toh aaj Bubu ready hai full drama karne ke liye 
 
         const emojis = ['❤️', '🌸', '🌺', '🌷'];
         class Particle {
-            constructor(x, y, isClickParticle = false) { this.x = x; this.y = y; this.emoji = emojis[Math.floor(Math.random() * emojis.length)]; this.size = Math.random() * 15 + 15; this.speedY = Math.random() * 1 + 0.5; this.isClickParticle = isClickParticle; if (isClickParticle) { this.speedX = Math.random() * 6 - 3; this.speedY = Math.random() * 6 - 3; this.life = 60; } }
-            update() { if(this.isClickParticle) { this.x += this.speedX; this.y += this.speedY; this.life--; } else { this.y -= this.speedY; if (this.y < -this.size) { this.y = canvas.height + this.size; this.x = Math.random() * canvas.width; } } }
-            draw() { ctx.globalAlpha = this.isClickParticle ? this.life / 60 : 0.6; ctx.font = `${this.size}px Arial`; ctx.fillText(this.emoji, this.x, this.y); ctx.globalAlpha = 1.0; }
+            constructor(x, y, isClickParticle = false) { 
+                this.x = x; 
+                this.y = y; 
+                this.emoji = emojis[Math.floor(Math.random() * emojis.length)]; 
+                this.size = Math.random() * 15 + 15; 
+                this.speedY = Math.random() * 1 + 0.5; 
+                this.isClickParticle = isClickParticle; 
+                if (isClickParticle) { 
+                    this.speedX = Math.random() * 6 - 3; 
+                    this.speedY = Math.random() * 6 - 3; 
+                    this.life = 60; 
+                } 
+            }
+            update() { 
+                if(this.isClickParticle) { 
+                    this.x += this.speedX; 
+                    this.y += this.speedY; 
+                    this.life--; 
+                } else { 
+                    this.y -= this.speedY; 
+                    if (this.y < -this.size) { 
+                        this.y = canvas.height + this.size; 
+                        this.x = Math.random() * canvas.width; 
+                    } 
+                } 
+            }
+            draw() { 
+                ctx.globalAlpha = this.isClickParticle ? this.life / 60 : 0.6; 
+                ctx.font = `${this.size}px Arial`; 
+                ctx.fillText(this.emoji, this.x, this.y); 
+                ctx.globalAlpha = 1.0; 
+            }
         }
-        function initParticles() { particles = []; let numberOfParticles = 20; for (let i = 0; i < numberOfParticles; i++) { particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height)); } }
-        canvas.addEventListener('click', (event) => { const x = event.clientX; const y = event.clientY; for(let i=0; i<20; i++){ clickParticles.push(new Particle(x, y, true)); } });
-        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); } for (let i = clickParticles.length - 1; i >= 0; i--) { clickParticles[i].update(); clickParticles[i].draw(); if (clickParticles[i].life <= 0) { clickParticles.splice(i, 1); } } requestAnimationFrame(animate); }
+        
+        function initParticles() { 
+            particles = []; 
+            let numberOfParticles = 20; 
+            for (let i = 0; i < numberOfParticles; i++) { 
+                particles.push(new Particle(Math.random() * canvas.width, Math.random() * canvas.height)); 
+            } 
+        }
+
+        canvas.addEventListener('click', (event) => { 
+            const x = event.clientX; 
+            const y = event.clientY; 
+            for(let i=0; i<20; i++){ 
+                clickParticles.push(new Particle(x, y, true)); 
+            } 
+        });
+
+        function animate() { 
+            ctx.clearRect(0, 0, canvas.width, canvas.height); 
+            for (let i = 0; i < particles.length; i++) { 
+                particles[i].update(); 
+                particles[i].draw(); 
+            } 
+            for (let i = clickParticles.length - 1; i >= 0; i--) { 
+                clickParticles[i].update(); 
+                clickParticles[i].draw(); 
+                if (clickParticles[i].life <= 0) { 
+                    clickParticles.splice(i, 1); 
+                } 
+            } 
+            requestAnimationFrame(animate); 
+        }
+        
         initParticles();
         animate();
         
-        addMessage("Hey bubu, I gave our chat another makeover! It's our own little world now. ❤️ Let's see if the API wants to cooperate this time!", "bot-message");
+        addMessage("Hey bubu, I've fixed the chat so the input form should work perfectly on your phone now! It also has a fresh new look. Try it out! ❤️", "bot-message");
     </script>
 </body>
 </html>
